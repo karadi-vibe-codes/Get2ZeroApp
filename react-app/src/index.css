@@ -1,0 +1,408 @@
+/* ---------------------------------------------------------------------
+   App Get to Zero — custom styles layered on top of Bootstrap 5.
+   Bootstrap handles generic spacing/layout utility classes; this file is
+   only for the site-specific look (navbar grid, map placeholder, cards).
+--------------------------------------------------------------------- */
+
+:root {
+  --brand-blue: #0d6efd;
+  --panel-border: #dee2e6;
+  --page-height: calc(100vh - 112px); /* navbar + search bar height */
+}
+
+body {
+  font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #fff;
+  margin: 0;
+}
+
+/* ---------- Register page ---------- */
+.register-wrapper {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7f8fa;
+  padding: 32px 16px;
+}
+
+.register-card {
+  max-width: 560px;
+  width: 100%;
+}
+
+/* ---------- Logged-in welcome banner (homepage) ---------- */
+.welcome-banner {
+  background: #eef4ff;
+  color: var(--brand-blue);
+  font-weight: 600;
+  border-bottom: 1px solid var(--panel-border);
+}
+
+/* ---------- Home-swap CTA card (first listings-grid tile, logged in) ---------- */
+.cta-card {
+  position: relative;
+  height: 100%;
+  min-height: 260px;
+  border-radius: 8px;
+  color: #fff;
+  background: linear-gradient(135deg, #0d6efd, #50c878);
+}
+
+.cta-card-icon {
+  font-size: 2.2rem;
+}
+
+/* ---------- Top navbar (logo dead-center, links left/right) ---------- */
+.top-navbar {
+  padding: 10px 0;
+}
+
+.navbar-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: 16px;
+}
+
+.navbar-brand-center {
+  color: #222;
+  text-decoration: none;
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+
+.brand-emerald {
+  color: #50c878;
+}
+
+.nav-link-plain {
+  color: #222;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-link-plain:hover {
+  color: var(--brand-blue);
+}
+
+.nav-links-right {
+  color: #555;
+}
+
+/* ---------- Search / filter bar ---------- */
+.filter-pill {
+  border: 1px solid #b3b9c1;
+  border-radius: 20px;
+  color: #333;
+  background: #fff;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 6px 16px;
+}
+
+.filter-pill:hover {
+  border-color: #6c757d;
+  background: #f8f9fa;
+}
+
+.filter-pill.active,
+.filter-pill.show {
+  border-color: var(--brand-blue);
+  color: var(--brand-blue);
+  background: #eef4ff;
+}
+
+.save-search-btn {
+  border-radius: 20px;
+  font-weight: 600;
+  padding: 6px 20px;
+}
+
+/* ---------- Left icon rail ---------- */
+.side-rail {
+  width: 84px;
+  min-width: 84px;
+  border-right: 1px solid var(--panel-border);
+  height: var(--page-height);
+}
+
+.side-rail-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 4px;
+  color: #555;
+  text-decoration: none;
+  font-size: 0.72rem;
+  width: 100%;
+  text-align: center;
+}
+
+.side-rail-link i {
+  font-size: 1.3rem;
+}
+
+.side-rail-link:hover,
+.side-rail-link.active {
+  color: var(--brand-blue);
+  background-color: #eef4ff;
+}
+
+/* ---------- Map panel ---------- */
+.map-panel {
+  flex: 1 1 56%;
+  position: relative;
+  height: var(--page-height);
+  overflow: hidden;
+}
+
+/* This is the stand-in for the real map. It's a deliberately abstract
+   pattern (grid "streets" + a diagonal "river" band) so nobody mistakes it
+   for a real map tile — swap the whole block for a <GoogleMap> component
+   once an API key is wired up. */
+.map-placeholder {
+  position: absolute;
+  inset: 0;
+  background-color: #eef0ee;
+  background-image: linear-gradient(
+      115deg,
+      transparent 44%,
+      #cfe3f3 44%,
+      #cfe3f3 56%,
+      transparent 56%
+    ),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.7) 0 1px, transparent 1px 42px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.7) 0 1px, transparent 1px 42px);
+}
+
+.map-live {
+  width: 100%;
+  height: 100%;
+}
+
+.map-load-error {
+  background: #fdf1f1;
+}
+
+.map-placeholder-caption {
+  position: absolute;
+  bottom: 10px;
+  left: 16px;
+  font-size: 0.72rem;
+  color: #6c757d;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.map-pin-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #cc0000;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.map-pin-bubble {
+  position: absolute;
+  background: #cc0000;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 12px;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.map-result-count {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(33, 37, 41, 0.85);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.map-overlay-btn {
+  background: #fff;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.map-overlay-top-right {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+.map-overlay-bottom-left {
+  position: absolute;
+  bottom: 24px;
+  left: 16px;
+  z-index: 2;
+}
+
+.map-overlay-bottom-right {
+  position: absolute;
+  bottom: 90px;
+  right: 10px;
+  z-index: 2;
+}
+
+.map-zoom-controls {
+  position: absolute;
+  bottom: 24px;
+  right: 10px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.map-zoom-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: #fff;
+  font-size: 1.1rem;
+  line-height: 1;
+  border-bottom: 1px solid #eee;
+}
+
+.map-zoom-btn:last-child {
+  border-bottom: none;
+}
+
+/* ---------- Listings panel ---------- */
+.listings-panel {
+  flex: 1 1 44%;
+  height: var(--page-height);
+  overflow-y: auto;
+  border-left: 1px solid var(--panel-border);
+}
+
+.listing-card {
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: box-shadow 0.15s ease-in-out;
+  height: 100%;
+  background: #fff;
+}
+
+.listing-card:hover {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.listing-img-wrap {
+  position: relative;
+}
+
+.listing-img-wrap img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.listing-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.listing-fav-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #fff;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.listing-carousel-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.listing-carousel-dots .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.listing-carousel-dots .dot.active {
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.listing-offer-badge {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--brand-blue);
+}
+
+.listing-kebab {
+  font-size: 1.1rem;
+}
+
+/* ---------- Ad card (placeholder sponsored slot) ----------
+   Reuses .listing-card / .listing-img-wrap / .listing-tag so it visually
+   matches the regular housing tiles — only this fineprint label is
+   specific to the ad card. */
+.ad-card-fineprint {
+  font-size: 0.65rem;
+}
+
+@media (max-width: 991.98px) {
+  .navbar-grid {
+    grid-template-columns: auto 1fr;
+  }
+  .nav-links-right {
+    display: none !important;
+  }
+  .map-panel,
+  .listings-panel {
+    height: auto;
+  }
+  .d-flex {
+    flex-wrap: wrap;
+  }
+}

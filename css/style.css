@@ -1,0 +1,290 @@
+/* ---------------------------------------------------------------------
+   App Get to Zero — custom styles layered on top of Bootstrap 5.
+   Keep Bootstrap utility classes for spacing/layout; use this file only
+   for the things Bootstrap can't do out of the box.
+--------------------------------------------------------------------- */
+
+:root {
+  --brand-blue: #0d6efd;
+  --panel-border: #dee2e6;
+  --page-height: calc(100vh - 112px); /* navbar + search bar height */
+}
+
+body {
+  font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #fff;
+}
+
+.top-navbar .nav-link {
+  font-weight: 500;
+  color: #222;
+}
+
+/* ---------- Search / filter bar ---------- */
+.filter-pill {
+  border: 1px solid #b3b9c1;
+  border-radius: 20px;
+  color: #333;
+  background: #fff;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 6px 16px;
+}
+
+.filter-pill:hover {
+  border-color: #6c757d;
+  background: #f8f9fa;
+}
+
+.filter-pill.active,
+.filter-pill.show {
+  border-color: var(--brand-blue);
+  color: var(--brand-blue);
+  background: #eef4ff;
+}
+
+.save-search-btn {
+  border-radius: 20px;
+  font-weight: 600;
+  padding: 6px 20px;
+}
+
+/* ---------- Left icon rail ---------- */
+.side-rail {
+  width: 84px;
+  min-width: 84px;
+  border-right: 1px solid var(--panel-border);
+  height: var(--page-height);
+}
+
+.side-rail-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 4px;
+  color: #555;
+  text-decoration: none;
+  font-size: 0.72rem;
+  width: 100%;
+  text-align: center;
+}
+
+.side-rail-link i {
+  font-size: 1.3rem;
+}
+
+.side-rail-link:hover,
+.side-rail-link.active {
+  color: var(--brand-blue);
+  background-color: #eef4ff;
+}
+
+/* ---------- Map panel ---------- */
+.map-panel {
+  flex: 1 1 56%;
+  position: relative;
+  height: var(--page-height);
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  background: #e8eaed; /* placeholder color before Maps loads */
+}
+
+.map-result-count {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(33, 37, 41, 0.85);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 2;
+}
+
+/* Decorative map chrome (Schools/Draw/Commute/Map-type) */
+.map-overlay-btn {
+  background: #fff;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.map-overlay-top-right {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+.map-overlay-bottom-left {
+  position: absolute;
+  bottom: 24px;
+  left: 16px;
+  z-index: 2;
+}
+
+.map-overlay-bottom-right {
+  position: absolute;
+  bottom: 90px;
+  right: 10px;
+  z-index: 2;
+}
+
+/* Custom price-tag marker rendered as a DOM overlay (see js/main.js) */
+.map-price-marker {
+  background: #cc0000;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 14px;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* ---------- Listings panel ---------- */
+.listings-panel {
+  flex: 1 1 44%;
+  height: var(--page-height);
+  overflow-y: auto;
+  border-left: 1px solid var(--panel-border);
+}
+
+.listing-card {
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: box-shadow 0.15s ease-in-out;
+  height: 100%;
+  background: #fff;
+}
+
+.listing-card:hover {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.listing-img-wrap {
+  position: relative;
+}
+
+.listing-img-wrap img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.listing-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.listing-fav-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #fff;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.listing-carousel-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.listing-carousel-dots .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.listing-carousel-dots .dot.active {
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.listing-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.listing-kebab {
+  font-size: 1.1rem;
+}
+
+.listing-broker {
+  font-size: 0.7rem;
+  letter-spacing: 0.3px;
+}
+
+.listing-card-body a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.listing-card-body a:hover {
+  color: var(--brand-blue);
+}
+
+/* ---------- Auth pages ---------- */
+.auth-wrapper {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7f8fa;
+}
+
+.auth-card {
+  max-width: 420px;
+  width: 100%;
+}
+
+/* ---------- Property detail page ---------- */
+.property-hero {
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+@media (max-width: 991.98px) {
+  .map-panel,
+  .listings-panel {
+    height: auto;
+  }
+  .d-flex.property-body-flex {
+    flex-direction: column;
+  }
+}
